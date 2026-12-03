@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jelajah AR — Rantai Makanan</title>
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+<script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+<style>
+:root{--sage:#829d89;--cream:#fff3bf;--orange:#ffad32;--ink:#30333a}
+*{box-sizing:border-box}body{margin:0;background:#829d89;color:var(--ink);font:16px system-ui,Arial}
+header{padding:20px;text-align:center;background:var(--cream);border-bottom:8px solid var(--orange)}
+h1{margin:0;font-size:clamp(1.5rem,4vw,2.5rem)}header p{margin:8px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px}
+button,.btn{border:0;border-radius:14px;background:var(--orange);padding:11px 16px;font-weight:700;cursor:pointer;color:#20242a}
+button:hover{filter:brightness(.95)}main{max-width:1050px;margin:auto;padding:12px}
+.panel{background:var(--cream);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 5px 0 #617c69}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tile{background:#fff9dc;border:2px solid #e8d58d;border-radius:16px;padding:14px}
+.hidden{display:none!important}.muted{color:#626b62;font-size:.92rem}
+#arbox{height:62vh;min-height:350px;position:relative;overflow:hidden;border-radius:16px;background:#1e2823}
+#arbox a-scene{width:100%;height:100%}#arbox .overlay{position:absolute;z-index:5;top:10px;left:10px;right:10px;pointer-events:none;color:white;text-shadow:0 2px 4px #000}
+.chain{font-size:clamp(1rem,3vw,1.4rem);font-weight:800;text-align:center;line-height:2}
+.organism{display:inline-block;background:#fff9dc;border-radius:12px;padding:8px;margin:3px;color:#26352c}
+.answer{display:block;width:100%;text-align:left;margin:7px 0;background:#fff9dc;border:2px solid #e5d58f}
+.good{background:#c9edce!important}.bad{background:#ffd2cb!important}
+footer{text-align:center;padding:22px;color:#fff}
+</style></head>
+<body>
+<header><div>🌾 🐸 🐍 🦅</div><h1>RANTAI MAKANAN & KESEIMBANGAN EKOSISTEM</h1><p>Media Pembelajaran IPAS Kelas V SD • Jelajah Augmented Reality</p></header>
+<nav>
+<button onclick="show('home')">Beranda</button><button onclick="show('tujuan')">Tujuan</button><button onclick="show('materi')">Materi</button><button onclick="show('ar')">Jelajah AR</button><button onclick="show('simulasi')">Simulasi</button><button onclick="show('kuis')">Kuis</button><button onclick="show('profil')">Profil</button>
+</nav><main>
+<section id="home" class="panel"><h2>Selamat datang, Penjelajah Ekosistem!</h2><p>Amati organisme di sawah, susun rantai makanan, dan cari tahu bagaimana perubahan jumlah makhluk hidup memengaruhi keseimbangan ekosistem.</p><div class="grid"><div class="tile"><h3>📚 Pelajari</h3><p>Lima materi sesuai bahan ajar IPAS Kelas V.</p></div><div class="tile"><h3>📷 Amati AR</h3><p>Arahkan kamera ke marker Hiro untuk melihat diorama 3D sederhana.</p></div><div class="tile"><h3>🧠 Uji pemahaman</h3><p>Kerjakan kuis interaktif dan lihat hasilnya.</p></div></div><p class="muted">Catatan: akses kamera memerlukan HTTPS (misalnya GitHub Pages) dan izin kamera pada perangkat.</p></section>
+<section id="tujuan" class="panel hidden"><h2>Capaian dan Tujuan Pembelajaran</h2><p><b>CP:</b> Menganalisis hubungan antar komponen biotik dan abiotik, serta pengaruhnya terhadap ekosistem.</p><ol><li>Mengidentifikasi komponen rantai makanan di sawah (produsen, konsumen, pengurai) minimal 4 komponen.</li><li>Mengurutkan organisme dalam rantai makanan berdasarkan perannya minimal 3 organisme.</li><li>Menjelaskan minimal 2 hubungan makan dan dimakan serta menghargai pendapat teman.</li><li>Menganalisis minimal 2 akibat perubahan jumlah organisme terhadap keseimbangan ekosistem.</li><li>Membuat dan mempresentasikan rantai makanan ekosistem darat secara runtut.</li></ol></section>
+<section id="materi" class="panel hidden"><h2>Lima Materi Pembelajaran</h2><div class="grid">
+<div class="tile"><h3>1. Komponen Rantai Makanan di Sawah</h3><p>Ekosistem merupakan hubungan timbal balik makhluk hidup dan lingkungannya. Biotik: padi, rumput, belalang, tikus, katak, ular, burung, jamur, bakteri. Abiotik: air, tanah, cahaya matahari, udara, suhu.</p><p>Produsen: padi/rumput. Konsumen I: belalang/tikus. Konsumen II: katak (pada rantai tertentu). Predator: ular/elang. Pengurai: jamur/bakteri.</p><div class="chain">☀️ → 🌾 → 🦗 → 🐸 → 🐍 → 🦅</div><p class="muted">Padi → Belalang → Katak → Ular → Elang</p></div>
+<div class="tile"><h3>2. Mengurutkan Organisme</h3><p>Rantai makanan dimulai dari produsen, dilanjutkan konsumen, dan sisa organisme diuraikan pengurai.</p><div class="chain">🌾 → 🐭 → 🐍 → 🦅</div><p>Panah menunjukkan perpindahan energi dari organisme yang dimakan menuju organisme yang memakannya.</p><p><b>Latihan:</b> Susun elang, padi, tikus, ular.</p></div>
+<div class="tile"><h3>3. Hubungan Makan dan Dimakan</h3><ul><li>Belalang memakan daun padi.</li><li>Katak memakan belalang.</li><li>Ular dapat memakan katak.</li><li>Elang dapat memakan ular pada rantai tertentu.</li></ul><p>Organisme saling membutuhkan untuk memperoleh makanan dan energi.</p></div>
+<div class="tile"><h3>4. Perubahan dan Keseimbangan Ekosistem</h3><p>Jika ular berkurang, tikus dapat meningkat dan padi berpotensi rusak. Jika belalang meningkat, padi lebih banyak dimakan. Jika katak berkurang, belalang dapat meningkat dan ular mungkin kekurangan makanan.</p><p>Jaga habitat, jangan membuang sampah sembarangan, dan lindungi keanekaragaman hayati.</p></div>
+<div class="tile"><h3>5. Proyek Ekosistem Darat</h3><p>Contoh: Hutan—Rumput → Rusa → Harimau; Kebun—Daun → Ulat → Burung; Padang rumput—Rumput → Kelinci → Elang; Ladang—Jagung → Tikus → Ular → Elang.</p><p>Buat poster: pilih ekosistem, tentukan organisme, identifikasi peran, susun urutan dan panah, gambar/tempel, lalu presentasikan.</p></div>
+</div></section>
+<section id="ar" class="panel hidden"><h2>Jelajah AR: Diorama Ekosistem Sawah</h2><p>Letakkan marker Hiro tercetak di permukaan datar. Tekan mulai kamera, izinkan akses kamera, lalu arahkan kamera ke marker.</p><div id="arbox"><div class="overlay">Arahkan kamera ke marker Hiro • objek 3D muncul di atas marker</div><a-scene embedded vr-mode-ui="enabled:false" renderer="logarithmicDepthBuffer:true" arjs="sourceType:webcam;debugUIEnabled:false;">
+<a-marker preset="hiro">
+<a-box position="0 0.05 0" width="1.8" height=".08" depth="1.25" color="#6c9b50"></a-box>
+<a-cylinder position="-.55 .42 0" radius=".12" height=".72" color="#4f9b42"></a-cylinder><a-sphere position="-.55 .85 0" radius=".35" color="#68b94c"></a-sphere>
+<a-box position="-.1 .23 0" width=".38" height=".35" depth=".25" color="#e2bd4d"></a-box>
+<a-sphere position=".35 .24 0" radius=".18" color="#69b8df"></a-sphere><a-cone position=".78 .34 0" radius-bottom=".2" radius-top=".03" height=".65" color="#4b8a45"></a-cone>
+<a-text value="EKOSISTEM SAWAH" position="-.8 1.25 0" color="#ffffff" scale="1.1 1.1 1.1"></a-text>
+<a-text value="Padi -> Belalang -> Katak -> Ular -> Elang" position="-.95 .03 .7" color="#ffffff" scale=".55 .55 .55"></a-text>
+</a-marker><a-entity camera></a-entity></a-scene></div>
+<p class="muted">Marker Hiro dapat dicetak dari berkas marker_hiro.pdf yang disertakan dalam paket. AR memakai pustaka A-Frame dan AR.js melalui internet.</p></section>
+<section id="simulasi" class="panel hidden"><h2>Simulasi Perubahan Populasi</h2><p>Pilih perubahan populasi dan amati kemungkinan dampaknya (faktor lain dianggap mendukung, sesuai contoh bahan ajar).</p><div class="grid"><button onclick="sim('ular')">Jumlah ular berkurang</button><button onclick="sim('belalang')">Jumlah belalang meningkat</button><button onclick="sim('katak')">Jumlah katak berkurang</button></div><div id="simout" class="tile" style="margin-top:14px">Pilih salah satu skenario untuk melihat dampaknya.</div></section>
+<section id="kuis" class="panel hidden"><h2>Kuis Interaktif</h2><div id="quizbox"></div><button onclick="nextQ()" id="nextq">Mulai Kuis</button><p id="score"></p></section>
+<section id="profil" class="panel hidden"><h2>Profil Pengembang</h2><p>Nama pengembang: <b>[Isi nama pemilik media]</b></p><p>Instansi / kelas: <b>[Isi instansi]</b></p><p>Media disusun untuk pembelajaran IPAS Kelas V SD.</p><p class="muted">Ubah bagian profil pada file index.html agar identitas pemilik sesuai.</p></section>
+</main><footer>Belajar mengenal hubungan makhluk hidup • Jaga keseimbangan ekosistem 🌱</footer>
+<script>
+function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function sim(k){let t={ular:'Jumlah tikus dapat meningkat jika faktor lain mendukung. Tikus yang bertambah dapat memakan lebih banyak tanaman padi sehingga padi berpotensi rusak.',belalang:'Tanaman padi berpotensi lebih banyak dimakan. Katak mungkin memperoleh lebih banyak makanan apabila faktor lain mendukung.',katak:'Belalang dapat meningkat karena predatornya berkurang. Padi berpotensi lebih banyak dimakan belalang, sedangkan ular mungkin mengalami penurunan ketersediaan makanan.'};document.getElementById('simout').textContent=t[k];}
+const qs=[
+['Organisme yang dapat membuat makanan sendiri disebut…',['Produsen','Konsumen I','Pengurai'],0],
+['Contoh komponen abiotik adalah…',['Katak','Air','Jamur'],1],
+['Pada rantai padi → tikus → ular → elang, tikus adalah…',['Produsen','Konsumen I','Pengurai'],1],
+['Arah panah pada rantai makanan menunjukkan…',['Perpindahan energi','Arah angin','Tempat tinggal'],0],
+['Jika katak berkurang, belalang dapat…',['Menurun selalu','Meningkat','Berubah menjadi padi'],1],
+['Organisme pengurai yang dicontohkan dalam materi adalah…',['Jamur dan bakteri','Ular dan elang','Padi dan rumput'],0]
+];let qi=-1,sc=0;
+function nextQ(){if(qi===-1){qi=0;sc=0;document.getElementById('nextq').textContent='Berikutnya';render();return;}if(qi>=qs.length){document.getElementById('quizbox').innerHTML='<h3>Kuis selesai!</h3>';document.getElementById('score').textContent='Skor: '+sc+' dari '+qs.length;document.getElementById('nextq').textContent='Ulangi';qi=-1;return;}qi++;if(qi>=qs.length){nextQ();return;}render();}
+function render(){let q=qs[qi];document.getElementById('quizbox').innerHTML='<h3>Soal '+(qi+1)+'/'+qs.length+'</h3><p>'+q[0]+'</p>'+q[1].map((a,i)=>'<button class="answer" onclick="pick('+i+',this)">'+String.fromCharCode(65+i)+'. '+a+'</button>').join('');document.getElementById('score').textContent='Jawaban benar: '+sc;}
+function pick(i,b){let q=qs[qi];document.querySelectorAll('.answer').forEach(x=>x.disabled=true);if(i===q[2]){sc++;b.classList.add('good');}else{b.classList.add('bad');document.querySelectorAll('.answer')[q[2]].classList.add('good');}document.getElementById('score').textContent='Jawaban benar: '+sc;}
+</script></body></html>
